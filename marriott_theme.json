@@ -1,0 +1,200 @@
+{
+  "name": "JW Marriott SAT - Workforce Analytics",
+  "dataColors": [
+    "#C5A258",
+    "#268B9B",
+    "#B41F3A",
+    "#F09637",
+    "#4CAF50",
+    "#D4BC84",
+    "#1B2A4A",
+    "#8A8A9A"
+  ],
+  "background": "#0F1A30",
+  "foreground": "#C5A258",
+  "tableAccent": "#C5A258",
+  "good": "#4CAF50",
+  "neutral": "#F09637",
+  "bad": "#B41F3A",
+  "maximum": "#B41F3A",
+  "center": "#F09637",
+  "minimum": "#4CAF50",
+  "textClasses": {
+    "callout": {
+      "fontSize": 28,
+      "fontFace": "Georgia",
+      "color": "#FFFFFF"
+    },
+    "title": {
+      "fontSize": 14,
+      "fontFace": "Georgia",
+      "color": "#FFFFFF"
+    },
+    "header": {
+      "fontSize": 12,
+      "fontFace": "Calibri",
+      "color": "#C5A258"
+    },
+    "label": {
+      "fontSize": 10,
+      "fontFace": "Calibri",
+      "color": "#8A8A9A"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "color": { "solid": { "color": "#16233A" } },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": { "solid": { "color": "#2A3B5C" } },
+            "radius": 5
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontColor": { "solid": { "color": "#FFFFFF" } },
+            "fontSize": 12,
+            "fontFamily": "Georgia"
+          }
+        ],
+        "padding": [
+          {
+            "top": 8,
+            "bottom": 8,
+            "left": 12,
+            "right": 12
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": { "solid": { "color": "#0F1A30" } },
+            "transparency": 0
+          }
+        ],
+        "wallpaper": [
+          {
+            "color": { "solid": { "color": "#0F1A30" } },
+            "transparency": 0
+          }
+        ]
+      }
+    },
+    "card": {
+      "*": {
+        "background": [
+          {
+            "color": { "solid": { "color": "#16233A" } },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": { "solid": { "color": "#2A3B5C" } },
+            "radius": 8
+          }
+        ]
+      }
+    },
+    "slicer": {
+      "*": {
+        "background": [
+          {
+            "color": { "solid": { "color": "#16233A" } },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": { "solid": { "color": "#C5A258" } }
+          }
+        ]
+      }
+    },
+    "table": {
+      "*": {
+        "background": [
+          {
+            "color": { "solid": { "color": "#16233A" } },
+            "transparency": 0
+          }
+        ],
+        "grid": [
+          {
+            "gridHorizontal": true,
+            "gridHorizontalColor": { "solid": { "color": "#2A3B5C" } }
+          }
+        ]
+      }
+    },
+    "pivotTable": {
+      "*": {
+        "background": [
+          {
+            "color": { "solid": { "color": "#16233A" } },
+            "transparency": 0
+          }
+        ],
+        "grid": [
+          {
+            "gridHorizontal": true,
+            "gridHorizontalColor": { "solid": { "color": "#2A3B5C" } }
+          }
+        ]
+      }
+    },
+    "barChart": {
+      "*": {
+        "background": [
+          {
+            "color": { "solid": { "color": "#16233A" } },
+            "transparency": 0
+          }
+        ]
+      }
+    },
+    "clusteredBarChart": {
+      "*": {
+        "background": [
+          {
+            "color": { "solid": { "color": "#16233A" } },
+            "transparency": 0
+          }
+        ]
+      }
+    },
+    "lineChart": {
+      "*": {
+        "background": [
+          {
+            "color": { "solid": { "color": "#16233A" } },
+            "transparency": 0
+          }
+        ]
+      }
+    },
+    "donutChart": {
+      "*": {
+        "background": [
+          {
+            "color": { "solid": { "color": "#16233A" } },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}
