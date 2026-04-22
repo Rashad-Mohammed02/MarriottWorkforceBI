@@ -89,10 +89,10 @@ The dashboard cross-references Kronos shifts against the W2W planned schedule an
 
 ## Deliverables in this repo
 
+- [`marriott_workforce_dashboard.pbix`](marriott_workforce_dashboard.pbix) — the 5-page Power BI dashboard with all DAX measures, star-schema model, and anomaly-detection logic.
+- [`executive_summary.docx`](executive_summary.docx) — the executive narrative addressed to the GM, CFO, and HR Director, covering the state of hourly workforce compliance and recommended next 30-day actions.
 - [`dashboard_blueprint.pptx`](dashboard_blueprint.pptx) — page-by-page wireframe used to design the 5 report pages before building in Power BI.
 - [`marriott_theme.json`](marriott_theme.json) — custom Power BI theme matching JW Marriott's brand palette.
-
-> The actual `.pbix` file and final executive summary contain client-supplied test data and aren't redistributed publicly. Walkthrough available on request.
 
 ## Stack
 
