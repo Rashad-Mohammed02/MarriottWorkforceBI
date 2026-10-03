@@ -1,32 +1,32 @@
 # Workforce BI: JW Marriott San Antonio
 
-A Power BI compliance & analytics dashboard for tracking hourly employees at the **JW Marriott San Antonio Hill Country Resort & Spa** — built as the individual final assessment for **DAT-8564 Business Intelligence** (MS Business Analytics, Hult International Business School, Spring 2026).
+A Power BI compliance and analytics dashboard tracking hourly employees at the **JW Marriott San Antonio Hill Country Resort & Spa**. I built it as my individual final assessment for **DAT-8564 Business Intelligence** (MS Business Analytics, Hult International Business School, Spring 2026).
 
-7-day timed assignment. Power BI as the only tool. Real ETL, real ambiguity, real compliance stakes.
+A 7 day timed assignment, with Power BI as the only tool. Real ETL (pulling in raw data and cleaning it), real ambiguity, real compliance stakes.
 
 ---
 
 ## The problem
 
-The property has **two completely disconnected workforce systems**:
+The property has **two completely disconnected workforce systems**, plus a payroll system that only sees weekly totals:
 
-1. **WhenToWork (W2W)** — schedules planned shifts for non-represented part-time college student workers. Read-only API. No actual-hours data.
-2. **Kronos (UKG, 2019 legacy version)** — punch-clock for *all* employees (full-time union + part-time students). No API at all. Exports broken `.xls` files that HR cleans manually each pay period.
-3. **Oracle PeopleSoft** — receives only summary weekly hours from Kronos for payroll. No shift detail, no compliance monitoring, no planned-vs-actual reconciliation.
+1. **WhenToWork (W2W)**: schedules the planned shifts for part time college student workers who aren't covered by the union. It has a read only API and no data on hours actually worked.
+2. **Kronos (UKG, 2019 legacy version)**: the punch clock for *all* employees, both full time union staff and part time students. It has no API at all, and it exports broken `.xls` files that HR cleans by hand every pay period.
+3. **Oracle PeopleSoft**: gets only weekly summary hours from Kronos for payroll. No shift detail, no compliance monitoring, and no check of planned hours against actual hours.
 
-Two systems. Zero connection. Maximum risk.
+Two systems, no link between them, and a lot of risk.
 
 The compliance stakes are real:
-- **19-hour weekly cap** — exceeding triggers benefits eligibility for student workers, transforming a flexible cost-efficient hire into a benefits-entitled employee.
-- **1,000-hour cumulative tenure ceiling** — crossing it triggers de facto union membership under the property's CBA.
-- **Buddy punching** — Kronos uses swipeable ID cards (no biometrics), so impersonation is trivially possible.
-- **Rounding-rule gaming** — the 7-minute rounding rule can be exploited by employees who consistently punch right at the boundary.
+- **19 hour weekly cap**: going over it qualifies a student worker for benefits, so a flexible, low cost hire becomes a benefits eligible employee.
+- **1,000 hour cumulative tenure ceiling**: once a worker's total hours cross it, they effectively become a union member under the property's CBA (the union contract).
+- **Buddy punching** (one employee clocking in for another): Kronos uses swipe ID cards with no biometrics, so using someone else's card is easy.
+- **Gaming the rounding rule**: employees who always punch at the edge of the 7 minute window can work it in their favor.
 
-A global Kronos replacement is on the JW Marriott roadmap, but it isn't projected to go live until **Summer 2028**. Until then, the gap has to be bridged by analytics.
+A global Kronos replacement is on the JW Marriott roadmap, but it isn't expected to go live until **Summer 2028**. Until then, analytics has to cover the gap.
 
 ## What this dashboard does
 
-A **5-page Power BI report** plus a **1-page executive narrative**, built on a star-schema data model spanning **8.5 months** (July 2025 – March 2026) and **18 bi-weekly pay periods**.
+A **5 page Power BI report** plus a **1 page executive narrative**, built on a star schema data model (event tables linked to lookup tables that describe them) covering **8.5 months** (July 2025 to March 2026) and **18 biweekly pay periods**.
 
 ### Star schema
 
@@ -39,28 +39,28 @@ A **5-page Power BI report** plus a **1-page executive narrative**, built on a s
 
 | Measure | What it does |
 |---|---|
-| `RoundedHours` | Apply the 7-minute rounding rule to every punch pair before *any* downstream calculation |
-| `WeeklyHoursTotal` | Sum of `RoundedHours` per employee per Sunday–Saturday work-week |
-| `OvertimeHours` | `MAX(0, WeeklyHoursTotal − 40)` — triggers only when weekly total exceeds 40 |
-| `CumulativeCareerHours` | Running total since hire date — flags students approaching the 1,000-hr ceiling |
-| `MissedPunchFlag` | Punch-in with no corresponding punch-out within a 16-hour window |
+| `RoundedHours` | Applies the 7 minute rounding rule to every punch pair before *any* later calculation |
+| `WeeklyHoursTotal` | Sum of `RoundedHours` per employee per Sunday to Saturday work week |
+| `OvertimeHours` | `MAX(0, WeeklyHoursTotal − 40)`; counts only when the weekly total is over 40 |
+| `CumulativeCareerHours` | Running total since hire date; flags students getting close to the 1,000 hour ceiling |
+| `MissedPunchFlag` | A punch in with no matching punch out within a 16 hour window |
 | `AbsenteeismRate` | Planned shifts with no matching actual punch ÷ total planned shifts |
 | `PayPeriodSpend` | `SUM(RoundedHours × HourlyRate)` per employee per pay period |
-| `GamingFlag` | Employee punching consistently in the 6–7 minute boundary or at identical times across 5+ shifts |
+| `GamingFlag` | Employee who keeps punching in the 6 to 7 minute boundary around the rounding cutoff |
 
 ### The 5 dashboard pages
 
-1. **Department Manager Dashboard** — weekly shift grid, planned vs. actual, 19-hour-cap compliance indicator, department spend YTD.
-2. **HR Compliance & Punch Audit** — missed-punch table, night-punch and marathon-shift anomalies, 19-hr/week and 1,000-hr cumulative trackers, gaming detection.
-3. **Overtime Tracking** — weekly OT summary, OT cost table by employee/department, seasonal OT trend.
-4. **Absenteeism & Schedule Adherence** — planned vs. actual attendance rate, chronic-absenteeism flag, day-of-week patterns, roster-recommendation flag.
-5. **Executive One-Pager: State of Hourly Workforce** — single-screen executive summary covering total hours by employee type, payroll spend split (regular vs OT), at-risk students, property-wide absenteeism trend, and anomaly resolution rate.
+1. **Department Manager Dashboard**: weekly shift grid, planned vs. actual, a compliance indicator for the 19 hour cap, and department spend year to date.
+2. **HR Compliance & Punch Audit**: missed punch table, unusual night punches and marathon shifts, trackers for the 19 hour weekly and 1,000 hour cumulative limits, and gaming detection.
+3. **Overtime Tracking**: weekly OT (overtime) summary, OT cost table by employee and department, and the seasonal OT trend.
+4. **Absenteeism & Schedule Adherence**: planned vs. actual attendance rate, a chronic absenteeism flag, day of week patterns, and a roster recommendation flag.
+5. **Executive One-Pager: State of Hourly Workforce**: a one screen executive summary of total hours by employee type, payroll spend split between regular and OT, students at risk, the absenteeism trend across the property, and the anomaly resolution rate.
 
 ## Business rules implemented
 
-### The 7-minute rounding rule
+### The 7 minute rounding rule
 
-> Every punch time rounds to the nearest quarter hour. If a punch is **within 7 minutes** of an `XX:00 / :15 / :30 / :45` mark, it rounds to that mark. More than 7 minutes away → rounds to the next nearest quarter.
+> Every punch time rounds to the nearest quarter hour. If a punch is **within 7 minutes** of an `XX:00 / :15 / :30 / :45` mark, it rounds to that mark. If it's more than 7 minutes away, it rounds to the next nearest quarter.
 
 | Punch | Rounded |
 |---|---|
@@ -68,39 +68,54 @@ A **5-page Power BI report** plus a **1-page executive narrative**, built on a s
 | 8:52 AM | 8:45 AM |
 | 9:07 AM | 9:00 AM |
 
-Critically: raw Kronos punches are **never** used directly. Every hour-based calculation downstream (overtime, weekly totals, cost) starts from `RoundedHours`.
+The important part: raw Kronos punches are **never** used directly. Every calculation based on hours (overtime, weekly totals, cost) starts from `RoundedHours`.
 
-### Overtime — Sunday–Saturday week, 40-hour threshold
+### Overtime: Sunday to Saturday week, 40 hour threshold
 
-OT pays at 1.5× regular rate, applies to *both* unionized and student workers. Triggered by **weekly total > 40**, not by daily hours alone (so 4×10-hour days = 40 hrs = 0 OT).
+OT pays 1.5× the regular rate and applies to *both* union and student workers. It's triggered by a **weekly total over 40**, not by daily hours alone, so 4 days of 10 hours = 40 hours = 0 OT.
 
-### Missed-punch detection
+### Missed punch detection
 
-Common pattern: student punches in at 7 AM, forgets to punch out at 10 AM, returns at 7 PM and punches in again. Kronos reads the second punch-in as the first shift's punch-out → reports 12 hours when the truth is 3 hours + a new shift.
+A common pattern: a student punches in at 7 AM, forgets to punch out at 10 AM, comes back at 7 PM and punches in again. Kronos reads that second punch in as the end of the first shift, so it reports 12 hours when the truth is 3 hours plus a new shift.
 
-The dashboard cross-references Kronos shifts against the W2W planned schedule and flags shifts exceeding a reasonable threshold (16 hours or 10+ consecutive hours) for HR correction *before pay period close*.
+The dashboard checks Kronos shifts against the W2W planned schedule and flags any shift over a reasonable threshold (16 hours, or 10+ hours in a row) so HR can fix it *before the pay period closes*.
 
 ### Anomaly detection
 
-- **Rounding gaming** — flags employees who repeatedly punch in the 6–7 minute window of a quarter-hour mark (suspiciously close to the rounding boundary).
-- **Impersonation / buddy punching** — flags employees punching at *identical* times for 5+ consecutive shifts (statistically improbable for real humans).
-- **Night punches** — punches between 11 PM and 5 AM flagged for review.
-- **Marathon shifts** — any single reported shift of 10+ hours cross-referenced against W2W planned schedule.
+- **Rounding gaming**: flags employees who keep punching in the 6 to 7 minute window around a quarter hour mark, suspiciously close to the rounding cutoff.
+- **Night punches**: flags punches between 11 PM and 5 AM for review.
+- **Marathon shifts**: checks any single reported shift of 10+ hours against the W2W planned schedule.
+
+## What the data showed
+
+Across **21,569 punches**, the dashboard covers **77,117 hours worked** and **$1.81M in labor cost**.
+
+| Finding | Number |
+|---|---:|
+| Overtime | 1,875 hours ($70,322) |
+| Punches in the rounding gaming window | 1,951 (9% of all punches) |
+| Breaches of the 19 hour weekly cap | 228 |
+| Missed punches | 121 |
+| Schedule adherence | 76.8% |
+
+Buddy punching is a known risk on swipe cards, but this dashboard doesn't test for it.
+
+**Proposed, not measured:** the executive summary recommends hiring 2 part time kitchen staff (about $38K a year) instead of paying about $70K in overtime, a proposed saving of about **$32K a year**.
 
 ## Deliverables in this repo
 
-- [`marriott_workforce_dashboard.pbix`](marriott_workforce_dashboard.pbix) — the 5-page Power BI dashboard with all DAX measures, star-schema model, and anomaly-detection logic.
-- [`executive_summary.docx`](executive_summary.docx) — the executive narrative addressed to the GM, CFO, and HR Director, covering the state of hourly workforce compliance and recommended next 30-day actions.
-- [`dashboard_blueprint.pptx`](dashboard_blueprint.pptx) — page-by-page wireframe used to design the 5 report pages before building in Power BI.
-- [`marriott_theme.json`](marriott_theme.json) — custom Power BI theme matching JW Marriott's brand palette.
+- [`marriott_workforce_dashboard.pbix`](marriott_workforce_dashboard.pbix): the 5 page Power BI dashboard with all DAX measures, the star schema model and the anomaly detection logic.
+- [`executive_summary.docx`](executive_summary.docx): the executive narrative addressed to the GM, CFO and HR Director, covering where hourly workforce compliance stands and recommended actions for the next 30 days.
+- [`dashboard_blueprint.pptx`](dashboard_blueprint.pptx): a page by page wireframe (a rough layout sketch) I used to design the 5 report pages before building them in Power BI.
+- [`marriott_theme.json`](marriott_theme.json): a custom Power BI theme that matches JW Marriott's brand colors.
 
 ## Stack
 
-- Power BI (Power Query, DAX, Star Schema modeling)
+- Power BI (Power Query, DAX, star schema modeling)
 - Excel for raw data ETL (Kronos `.xls` and W2W `.xlsx` exports)
 - Custom theme JSON for branded visuals
 
 ## Course context
 
 DAT-8564 Business Intelligence · Hult International Business School · Spring 2026 · Section BMBANDD1.
-Case data and JW Marriott context based on the educational case prepared by the instructor; all analytical work, dashboard design, DAX measures, and recommendations are my own.
+The case data and JW Marriott context come from an educational case the instructor prepared. All the analysis, dashboard design, DAX measures and recommendations are my own.
